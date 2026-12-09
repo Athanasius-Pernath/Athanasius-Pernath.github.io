@@ -1,0 +1,25 @@
+# Jekyll generated files
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+
+# Ruby and Bundler
+.bundle/
+vendor/bundle/
+vendor/cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.swp
+*~
+.tmp/
+
+# Operating system files
+.DS_Store
+Thumbs.db
