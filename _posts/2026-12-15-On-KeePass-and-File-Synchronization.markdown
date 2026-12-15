@@ -1,15 +1,18 @@
 An entry on how to distribute password manager files across devices, using free and open-source software, namely
-- [[#On KeePass|KeePass]] password manager and it's derivatives,
-- [[#On Syncthing|Syncthing]], a synchronization infrastructure and
-- [[#On Tailscale|Tailscale]], allowing client connection across networks, abstracting away NAT, iptables, dhcp and other network configurations.
+- [KeePass](#on-keepass) password manager and it's derivatives,
+- [Syncthing](#on-syncthing), a synchronization infrastructure and
+- [Tailscale](#on-tailscale), allowing client connection across networks, abstracting away NAT, iptables, dhcp and other network configurations.
 
-![[keepasssnyc.svg]]
+<br>
 
+![KeePass Sync](/assets/images/keepasssnyc.svg)
+
+<br>
 
 In order to understand technology I (intend to) employ or find interesting I like to compile notes on the inner mechanisms of said technology. Designing a blog entry explaining the oncepts (hopefully) holds me accountable to acutally understand how each component or configuratin works together to achieve some goal, which I may or may not be guilty of abstracting away whenever I rush things.
 This doesnt necessarily serve as a great guide but I attempt to structure it in that sense.
 
-[[#Setup|Take me straight to the setup]]
+[Take me straight to the setup](#setup)
 
 In order to avoid spending my hard earned cash on bloated, proprietary software, while also selling my user data to evil inc. and still being at risk to potentially lose access to the cloud storage or (to an admittantly lesser extend) being denied access in a twist of geo-political [tension-wrench-policy](https://www.heise.de/en/news/Criminal-Court-Microsoft-s-email-block-a-wake-up-call-for-digital-sovereignty-10387383.html) or in a snowden-like personal persecution I dream about every so often, I try to build services locally that do the job I need them to do and nothing more.
 
@@ -84,7 +87,12 @@ For this to work the client first has to reach out and register it's deviceID an
 When another client wants to connect it contacts the domain and asks for the address before it attempts establishes a secure connection directly with that client.
 
 ### Synchronization
-![[basic_syncthing.svg]]
+
+<br>
+
+![Syncthing Client interaction](/assets/images/basic_syncthing.svg)
+
+<br>
 
 Change to a file is detected can be detected immediately by the filesystem watcher which will trigger a syncthing file propagation 10s after the last filesystem event. This avoids constantly sending updates across the network when a file is continuously edited.
 
@@ -134,5 +142,7 @@ Syncthing tries comma-separated address list in order.[³]
 
 
 [¹]  [Reddit Post: How not to use tailscale while on local network](https://www.reddit.com/r/Tailscale/comments/195rn94/how_to_not_use_tailscale_while_on_local_network/)
+
 [²]  [Tailscale Github Issuer 1227](https://github.com/tailscale/tailscale/issues/1227)
+
 [³] [Tailscale address priority](https://forum.syncthing.net/t/prioritising-addresses/7775/5)

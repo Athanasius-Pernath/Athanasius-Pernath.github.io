@@ -8,7 +8,7 @@ _site/
 .bundle/
 vendor/bundle/
 vendor/cache/
-
+Gemfile.lock
 # Environment variables and secrets
 .env
 .env.*
